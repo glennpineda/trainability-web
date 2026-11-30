@@ -342,3 +342,7 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   under California's rules. Studio keeps the hours; QuickBooks payroll pays.
 - **Release dates.** The Studio page says it was released on October 1, 2026,
   and the Coach page says Coach is coming in early 2027.
+- **Home page and new hero photos.** Potrero Hill now comes first under "Pick
+  your gym". New hero photos: Our Story, the storefront on Valencia Street;
+  Personal training, a trainer and client on stability balls with the dogs
+  resting beside them; Gift cards, the open gym floor at Potrero Hill.
