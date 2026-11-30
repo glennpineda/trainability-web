@@ -346,3 +346,5 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   your gym". New hero photos: Our Story, the storefront on Valencia Street;
   Personal training, a trainer and client on stability balls with the dogs
   resting beside them; Gift cards, the open gym floor at Potrero Hill.
+- **Potrero Hill tiles.** "Open gym" over "$129 / month", and the middle tile now
+  matches the Mission's: Personal training, "Work with our experienced trainers."
