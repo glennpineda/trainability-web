@@ -348,3 +348,5 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   resting beside them; Gift cards, the open gym floor at Potrero Hill.
 - **Potrero Hill tiles.** "Open gym" over "$129 / month", and the middle tile now
   matches the Mission's: Personal training, "Work with our experienced trainers."
+- **Membership: With a trainer.** The $49 a month rate is now for members who
+  train with one of our trainers at least once a week.
