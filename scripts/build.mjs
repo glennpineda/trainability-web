@@ -338,7 +338,8 @@ for (const [from, to] of Object.entries(site.redirects || {})) {
 `);
 }
 
-for (const f of ["styles.css", "main.js", "assets"]) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
+/* logo.webp: the logo on purple, at trnblt.com/logo.webp to view and download. */
+for (const f of ["styles.css", "main.js", "assets", "logo.webp"]) cpSync(join(ROOT, f), join(OUT, f), { recursive: true });
 /* The server rules (https, no www, caching): see the file itself. */
 cpSync(join(ROOT, "htaccess"), join(OUT, ".htaccess"));
 console.log(`Built ${pages.length} pages into dist/ (${version})`);

@@ -353,3 +353,7 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
 - **Assisted stretching: book on the page.** "Book a session" goes to a booking
   section with Studio's own booking page: pick a stretch specialist and a time.
   The pop-up request form is gone.
+  The booking frame is as tall as its page, with no empty space under a short
+  list of specialists.
+- **trnblt.com/logo.webp.** The Trainability logo on purple (2000 × 1125), to
+  view and download.
