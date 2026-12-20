@@ -76,7 +76,7 @@ const clicks = [
   ['[data-day-pass]', 'Free day pass'],
   ['[data-member-login]', 'Member login'],
   ['[data-cancel-membership]', 'Cancel membership opened'],
-  ['[data-book-stretch]', 'Book stretching opened'],
+  ['a[href$="#book"]', 'Book stretching opened'],
   ['a[href^="tel:"]', 'Call'],
   ['a[href*="maps.google."], a[href*="maps.apple."]', 'Directions'],
   ['a[href^="https://trainabilitystudio.com/forms/join"]', 'Buy online'],
@@ -123,7 +123,7 @@ document.querySelector('dialog.billy-tip [data-member-login]')?.addEventListener
 }, true);
 document.querySelector('dialog.billy-tip')?.addEventListener('click', (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
 
-// Studio's embedded forms (personal training, reserve a studio, contact) say how tall they
+// Studio's embedded forms (personal training, reserve a studio, contact, book stretching) say how tall they
 // are, so each frame fits with no second scrollbar, and say when one is sent
 addEventListener('message', (e) => {
   if (e.origin !== 'https://trainabilitystudio.com' || e.data?.source !== 'trainability-form') return;
@@ -270,109 +270,6 @@ const loadTurnstile = () => turnstileLoad ||= new Promise((resolve) => {
   document.head.append(s);
 });
 
-// Request dialogs: a button opens a short form that's sent to Studio's contact
-// form, where the front desk answers it in Concierge › Messages. Each says
-// which buttons open it, what to check and what to send; the rest (Studio's
-// spam checks, its errors beside the right field, the thank-you) is shared.
-const studioRequest = (dialog, { opener, check, body }) => {
-  if (!dialog?.showModal) return;
-  const form = dialog.querySelector('form.panel-form');
-  const problem = dialog.querySelector('.panel-problem');
-  const send = form.querySelector('button[type="submit"]');
-  let openedAt = 0;
-  // The human check: its widget once drawn, and whether it could be
-  const human = dialog.querySelector('[data-turnstile]');
-  let humanId = null;
-  let humanReady = false;
-  const drawHuman = () => {
-    if (!human || humanId !== null) return;
-    humanId = false;
-    fetch(dialog.dataset.api, { credentials: 'omit' }).then((r) => r.json()).then(async ({ turnstileSiteKey: sitekey }) => {
-      const t = sitekey && await loadTurnstile();
-      if (!t) return;
-      humanId = t.render(human, { sitekey, theme: 'dark', size: 'flexible', action: 'website-request' });
-      humanReady = true;
-    }).catch(() => { humanId = null; });
-  };
-  const humanToken = () => (humanReady ? window.turnstile.getResponse(humanId) || '' : '');
-  const resetHuman = () => { if (humanReady) window.turnstile.reset(humanId); };
-  const say = (text, field) => {
-    // a group of choices comes as a list: point at its first one
-    const el = field && (field.setAttribute ? field : field[0]);
-    const own = el?.name && dialog.querySelector(`[data-problem-for~="${el.name}"]`);
-    const where = own || problem;
-    where.textContent = text;
-    where.hidden = false;
-    if (el) { el.setAttribute('aria-invalid', 'true'); el.focus(); }
-  };
-  // "N / 500" under a text box with a limit
-  dialog.querySelectorAll('[data-count]').forEach((box) => {
-    const shown = box.nextElementSibling?.querySelector('span');
-    box.addEventListener('input', () => { if (shown) shown.textContent = box.value.length; });
-  });
-  document.addEventListener('click', (e) => {
-    if (!e.target.closest(opener)) return;
-    e.preventDefault();
-    dayPass?.close();
-    openedAt = Date.now();
-    dialog.showModal();
-    drawHuman();
-    dialog.dispatchEvent(new Event('studio-request-open'));
-  });
-  dialog.addEventListener('click', (e) => {
-    if (e.target === dialog) dialog.close();
-    // A link to somewhere on this same page (the contact form) closes the dialog first
-    if (e.target.closest('[data-close-dialog]')) dialog.close();
-  });
-  form.addEventListener('input', (e) => {
-    problem.hidden = true;
-    dialog.querySelectorAll('[data-problem-for]').forEach((p) => { p.hidden = true; });
-    e.target.removeAttribute('aria-invalid');
-  });
-  form.addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const f = form.elements;
-    const value = (name) => f[name].value.trim();
-    if (!value('firstName')) return say('Enter your first name.', f.firstName);
-    if (!value('lastName')) return say('Enter your last name.', f.lastName);
-    const wrong = check(f, value);
-    if (wrong) return say(...wrong);
-    const turnstileToken = humanToken();
-    if (humanReady && !turnstileToken) return say('Please tick “Verify you are human” and send it again.');
-    send.disabled = true;
-    try {
-      const res = await fetch(dialog.dataset.api, {
-        method: 'POST',
-        credentials: 'omit',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          firstName: value('firstName'), lastName: value('lastName'),
-          ...body(f, value), openedAt, website: f.website.value,
-          ...(turnstileToken && { turnstileToken }),
-        }),
-      });
-      const answer = await res.json().catch(() => ({}));
-      if (res.ok) {
-        dialog.querySelector('[data-ask]').hidden = true;
-        dialog.querySelector('[data-done]').hidden = false;
-        track('Request sent', { topic: body(f, value).topic });
-        return;
-      }
-      // A check is used once: a new one for the next try
-      resetHuman();
-      if (res.status === 400 && answer.error) return say(answer.error, f[answer.field]);
-      if (res.status === 429) return say('Too many requests from here just now. Please try again in a few minutes, or call us.');
-      say('We couldn\'t send your request. Please try again, or call us at the front desk.');
-    } catch {
-      resetHuman();
-      say('We couldn\'t send your request. Please check your connection and try again, or call us.');
-    } finally {
-      send.disabled = false;
-    }
-  });
-  return { opened: (fn) => dialog.addEventListener('studio-request-open', fn, { once: true }) };
-};
-
 // Contact page: "Cancel membership" (and the contact form's Membership
 // (cancel) and (pause), above) open Studio's own cancel or pause page in a
 // dialog. Each frame loads only when it's first opened; its height and its
@@ -420,21 +317,6 @@ document.querySelectorAll('iframe[data-form="contact"]').forEach((f) => { f.data
 
 if (location.hash === '#cancel') openMembershipForm('cancel');
 if (location.hash === '#pause') openMembershipForm('pause');
-
-// Assisted stretching: "Book a session" (topic "stretch": Messages lists it
-// under Stretching, where the front desk assigns it to a specialist)
-studioRequest(document.querySelector('dialog.book-stretch'), {
-  opener: '[data-book-stretch]',
-  check: (f, value) => {
-    if (!/^\S+@\S+\.\S+$/.test(value('email'))) return ['Enter your email address.', f.email];
-    if (value('phone').replace(/\D/g, '').length < 10) return ['Enter your phone number.', f.phone];
-    if (![...f.times].some((t) => t.checked)) return ['Tick at least one time of day that works for you.', f.times[0]];
-  },
-  body: (f, value) => ({
-    email: value('email'), phone: value('phone'), topic: 'stretch',
-    times: [...f.times].filter((t) => t.checked).map((t) => t.value), message: value('message'),
-  }),
-});
 
 /* Addresses open in the phone's own maps: Apple Maps on iPhone and iPad,
    Google Maps (which hands off to the app) everywhere else. */

@@ -22,9 +22,10 @@ list and go in CHANGELOG.md.
   bar shows it from 12 Nov, two weeks ahead; check it then. Glenn tries
   Member login end to end.
 - **Real tests on the live site.** Glenn sends, from trnblt.com:
-  - one message through the Contact form, and one Book a session
-    (stretching) request, each ticking "Verify you are human" if asked
-    (both to Concierge › Messages, with the receipt email);
+  - one message through the Contact form, ticking "Verify you are human" if
+    asked (to Concierge › Messages, with the receipt email);
+  - one Book a session request on Assisted stretching (Studio's own booking
+    page, framed there), to the stretch specialist picked;
   - Cancel membership up to the code step (Studio's own page in the dialog);
   - two questions to Ask Billy: the box goes after the first answer, and the
     second goes straight through;

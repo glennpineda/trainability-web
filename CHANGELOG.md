@@ -350,3 +350,6 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   matches the Mission's: Personal training, "Work with our experienced trainers."
 - **Membership: With a trainer.** The $49 a month rate is now for members who
   train with one of our trainers at least once a week.
+- **Assisted stretching: book on the page.** "Book a session" goes to a booking
+  section with Studio's own booking page: pick a stretch specialist and a time.
+  The pop-up request form is gone.
