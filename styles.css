@@ -1076,3 +1076,7 @@ address { font-style: normal; }
 
 /* Studio and Coach: release date under the hero buttons. */
 .app-release { margin: 18px 0 0; font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.85rem; color: var(--muted); }
+
+/* Wallpaper (trnblt.com/wallpaper): the picture, then a button for each file. */
+.wallpaper-preview { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--border); }
+.wallpaper-downloads { justify-content: center; }

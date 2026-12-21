@@ -355,5 +355,6 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   The pop-up request form is gone.
   The booking frame is as tall as its page, with no empty space under a short
   list of specialists.
-- **trnblt.com/logo.jpg.** The Trainability logo on purple (2000 × 1125), to
-  view and download, also as logo.png and logo.webp.
+- **trnblt.com/wallpaper.** A page to download the Trainability logo on purple
+  (2000 × 1125) as a wallpaper: wallpaper.jpg, .png and .webp. Not in the menu
+  or in search.
