@@ -363,3 +363,5 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   they leave out Studio's logo and title (the page above already says it) and
   are drawn a size bigger. Studio's frames have no least height any more: each
   is as tall as its page says.
+- **Cancel and pause fit too.** The contact page's cancel and pause pop-ups
+  frame Studio with fit=website as well.
