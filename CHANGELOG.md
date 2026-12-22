@@ -358,3 +358,8 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
 - **trnblt.com/wallpaper.** A page to download the Trainability logo on purple
   (2000 × 1125) as a wallpaper: wallpaper.jpg, .png and .webp. Not in the menu
   or in search.
+- **Studio's frames fit the site.** The contact form, the personal training
+  form and Assisted stretching's booking page are framed with fit=website, so
+  they leave out Studio's logo and title (the page above already says it) and
+  are drawn a size bigger. Studio's frames have no least height any more: each
+  is as tall as its page says.

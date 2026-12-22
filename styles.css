@@ -470,8 +470,9 @@ address { font-style: normal; }
 /* Personal training: the words above, the form below at the full width. */
 .pt-start { display: grid; gap: 28px; }
 .embed { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
-.embed iframe { display: block; width: 100%; border: 0; min-height: 600px; background: var(--surface); }   /* Studio's forms, dark (theme=dark) */
-.embed-service iframe { min-height: 0; }   /* Assisted stretching's booking page: as tall as it says, so a short list leaves no gap */
+.embed iframe { display: block; width: 100%; border: 0; background: var(--surface); }   /* Studio's forms, dark (theme=dark) */
+/* No least height: each Studio page says how tall it is (main.js), so a short one leaves no gap. */
+iframe[src^="https://trainabilitystudio.com/"], iframe[data-src^="https://trainabilitystudio.com/"] { min-height: 0; }
 
 /* Footer */
 .site-footer { border-top: 1px solid var(--border); padding: 48px 0 24px; color: var(--muted); font-size: 0.95rem; background: color-mix(in srgb, var(--bg-alt) 80%, transparent); }
@@ -910,7 +911,6 @@ address { font-style: normal; }
 .app-intro-cards { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); margin-top: 32px; }
 .app-intro-cards > a > img { display: block; height: 44px; width: auto; max-width: 100%; margin-bottom: 16px; }
 .cancel-membership .embed { margin-top: 8px; }
-.cancel-membership .embed iframe { min-height: 0; }   /* sized by the page's own height messages */
 
 /* How busy is it?, on the location pages (main.js): a bar for each open hour,
    its height and colour the level Studio gives (quiet, steady, busy). */
