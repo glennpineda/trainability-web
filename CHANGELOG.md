@@ -365,3 +365,6 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
   is as tall as its page says.
 - **Cancel and pause fit too.** The contact page's cancel and pause pop-ups
   frame Studio with fit=website as well.
+- **Oura in the privacy policy and terms.** Privacy: section 7, Health
+  Tracker Data (Oura), for Trainability Coach's Oura ring connection. Terms:
+  section 27, Connecting a Health Tracker. Both dated 28 December 2026.
