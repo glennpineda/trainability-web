@@ -44,7 +44,7 @@ description: Trainability Studio is the member portal for members and clients of
           <ul class="checks">
             <li><strong>You see what is free.</strong> Times already taken have a line through them.</li>
             <li><strong>You move it or cancel it.</strong> One reservation a day, and it is yours to change.</li>
-            <li><strong>Your trainer books your sessions.</strong> A session with a trainer appears in your member portal as soon as it is booked.</li>
+            <li><strong>Your trainer books your sessions.</strong> A session with a trainer appears in your member portal as soon as it is booked, and you can ask to move one from there.</li>
           </ul>
           </div>
           <video class="demo" muted loop playsinline preload="none" poster="{{root}}assets/studio-demos/01-reserve-phone-wide.png" data-phone-poster="{{root}}assets/studio-demos/01-reserve-phone-phone.png" aria-label="A member reserves a studio hour from their phone in a few taps, sees it confirmed, then cancels it." style="--w:400;--h:422;--pw:358;--ph:400">
@@ -118,7 +118,7 @@ description: Trainability Studio is the member portal for members and clients of
         <div class="services">
           <div class="service">
             <h3>Confirm with a Y</h3>
-            <p>A reminder comes 48 hours before. Reply Y and the appointment shows Confirmed.</p>
+            <p>A reminder comes before your trainer’s cancellation window closes. Reply Y and the appointment shows Confirmed.</p>
           </div>
           <div class="service">
             <h3>Put it in your calendar</h3>
@@ -126,7 +126,7 @@ description: Trainability Studio is the member portal for members and clients of
           </div>
           <div class="service">
             <h3>Cancel in time, yourself</h3>
-            <p>Up to 24 hours before, cancel in your member portal and your trainer is told. After that, contact your trainer.</p>
+            <p>Cancel free in your member portal until your trainer’s cancellation window, 24 hours before unless they set another, and your trainer is told. Later than that, it counts as one of your sessions.</p>
           </div>
         </div>
         </div>
@@ -229,7 +229,7 @@ description: Trainability Studio is the member portal for members and clients of
         <div class="demo-row">
           <div>
             <h3>Clock in and out with a PIN</h3>
-            <p>Hourly staff tap their picture at the time clock and type a PIN. They see their shift straight away, split into Regular and Overtime under California’s rules, with their week and pay period so far.</p>
+            <p>Hourly staff tap their picture at the time clock, type a PIN, and pick Clock in, Clock out or My schedule. Clocking out shows their shift, split into Regular and Overtime under California’s rules, with their week and pay period so far.</p>
           </div>
           <video class="demo" muted loop playsinline preload="none" poster="{{root}}assets/studio-demos/14-time-clock-wide.png" data-phone-poster="{{root}}assets/studio-demos/14-time-clock-phone.png" aria-label="A team member taps her picture at the time clock, types her PIN and clocks out, then sees her shift split into Regular and Overtime, her week and her pay period so far." style="--w:760;--h:480;--pw:358;--ph:436">
             <source src="{{root}}assets/studio-demos/14-time-clock-phone.mp4" type="video/mp4" media="(max-width: 600px)">
@@ -261,7 +261,7 @@ description: Trainability Studio is the member portal for members and clients of
           <p>Billy is the assistant inside Studio. He knows the screen you're on and who you are, so you can ask in your own words.</p>
           <ul class="checks">
             <li><strong>In the Billy panel.</strong> Tap his face in Studio and ask: "when is my next session?", "how many sessions do I have left?" He looks it up and shows you where to tap, and can read his answers aloud.</li>
-            <li><strong>On the phone.</strong> Call <a href="{{billyPhoneHref}}">{{billyPhone}}</a> and Billy answers. From the mobile number on your account he knows it's you: when you’re next in, canceling a session up to 24 hours before, or a message for the team.</li>
+            <li><strong>On the phone.</strong> Call <a href="{{billyPhoneHref}}">{{billyPhone}}</a> and Billy answers. From the mobile number on your account he knows it's you: when you’re next in, canceling a session, or a message for the team.</li>
             <li><strong>For trainers and the desk.</strong> He plans the day: appointments, birthdays and milestones, who's running low on sessions, who's in the rooms and where there's a free studio.</li>
             <li><strong>Around the gym.</strong> Each night he writes what's in the studio's new playlist, for the screens and for you to follow.</li>
           </ul>

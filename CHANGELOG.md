@@ -368,3 +368,9 @@ build are in the footer of every page, e.g. "3.0.1 · Ianthine".
 - **Oura in the privacy policy and terms.** Privacy: section 7, Health
   Tracker Data (Oura), for Trainability Coach's Oura ring connection. Terms:
   section 27, Connecting a Health Tracker. Both dated 28 December 2026.
+- **Studio and Coach pages caught up with the apps.** Coach: no Open Coach
+  button while it's coming in early 2027; each trainer has their own Coach
+  account, linked once to Trainability; the opening line no longer mentions
+  the day's schedule; current screenshots. Studio: cancelling and reminders
+  follow each trainer's cancellation window; asking to move a session; the
+  time clock's Clock in, Clock out or My schedule.
